@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escolha no site, retire na loja</title>
+  <meta name="description" content="Catálogo online com reserva pelo WhatsApp e retirada rápida na loja física.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#catalogo">Ir para o catálogo</a>
+
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label="Influence — início"><img src="assets/logo.png" alt="Influence"></a>
+    <nav id="menu" aria-label="Seções do site">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#reels">Reels da loja</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#sobre">Sobre a loja</a>
+      <a href="#contato">Dúvidas e contato</a>
+    </nav>
+    <div class="topo-dir">
+      <button class="carrinho-btn" id="carrinhoBtn" type="button" aria-haspopup="dialog">Carrinho <span class="carrinho-qtd" id="carrinhoQtd">0</span></button>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. INÍCIO / CATÁLOGO -->
+    <section id="inicio" class="hero">
+      <div class="hero-texto">
+        <h1>Escolha pelo site.<br>Retire sem fila.</h1>
+        <p>A loja está sempre disponível para você visitar, não apenas pelo site. Reserve a peça pelo WhatsApp e a sacola já espera por você na loja, com seu nome e horário combinado.</p>
+        <a class="btn btn-escuro" href="#catalogo">Ver o catálogo</a>
+      </div>
+      <aside class="etiqueta" aria-label="Aviso de retirada local">
+        <span class="furo" aria-hidden="true"></span>
+        <p class="etiqueta-titulo">Retirada na loja física</p>
+        <p id="heroEndereco"></p>
+        <p id="heroHorario"></p>
+      </aside>
+    </section>
+
+    <section id="catalogo" class="secao">
+      <h2>Catálogo</h2>
+      <div class="modo" role="group" aria-label="Tipo de pedido">
+        <button type="button" class="modo-btn ativo" data-modo="Pronta Retirada" aria-pressed="true">Pronta entrega</button>
+        <button type="button" class="modo-btn" data-modo="Sob Encomenda" aria-pressed="false">Pedidos de encomenda</button>
+      </div>
+      <p class="modo-desc" id="modoDesc"></p>
+      <div class="filtros" role="group" aria-label="Filtros do catálogo">
+        <label>Categoria
+          <select id="fCategoria"><option value="">Todas</option></select>
+        </label>
+        <label>Ocasião
+          <select id="fOcasiao"><option value="">Todas</option></select>
+        </label>
+        <button class="btn-link" id="limparFiltros" type="button">Limpar filtros</button>
+      </div>
+      <p class="contagem" id="contagem" aria-live="polite"></p>
+      <div class="grade" id="grade"></div>
+    </section>
+
+    <!-- 2. REELS DA LOJA -->
+    <section id="reels" class="secao secao-escura">
+      <h2>Reels da loja</h2>
+      <div class="reels" id="reelsLista"></div>
+    </section>
+
+    <!-- 3. COMO FUNCIONA -->
+    <section id="como-funciona" class="secao">
+      <h2>Como funciona</h2>
+      <ol class="passos">
+        <li>
+          <h3>Escolha no site</h3>
+          <p>Veja as fotos e os reels, escolha suas peças e adicione ao carrinho. O tamanho é opcional.</p>
+        </li>
+        <li>
+          <h3>Confirme no WhatsApp</h3>
+          <p>Seu carrinho vai em um único pedido, com a mensagem já pronta. A loja confirma a disponibilidade, o prazo e a forma de pagamento: Pix, link de cartão ou balcão.</p>
+        </li>
+        <li>
+          <h3>Retire na loja</h3>
+          <p>Diga seu nome e receba a sacola separada. Se quiser, prove rapidamente antes de levar.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. SOBRE A LOJA -->
+    <section id="sobre" class="secao">
+      <h2>Sobre a loja</h2>
+      <div class="sobre">
+        <p>Escreva aqui a história da marca: como a loja começou, o que inspira as coleções e o que você promete a quem compra. Duas ou três frases diretas funcionam melhor do que um texto longo.</p>
+        <p>Compromisso com qualidade: tecidos escolhidos, costura conferida e peça separada com cuidado antes de você chegar.</p>
+        <address id="sobreEndereco"></address>
+      </div>
+    </section>
+
+    <!-- 5. DÚVIDAS E CONTATO -->
+    <section id="contato" class="secao secao-clara">
+      <h2>Dúvidas e contato</h2>
+      <div class="contato-grade">
+        <div id="faq" class="faq"></div>
+        <div class="retirada">
+          <h3>Retirada na loja</h3>
+          <p id="cEndereco"></p>
+          <p><strong>WhatsApp:</strong> <span id="cTelefone"></span></p>
+          <p><strong>Funcionamento:</strong> <span id="cHorarioLoja"></span></p>
+          <p><strong>Horário de retirada:</strong> <span id="cHorarioRetirada"></span></p>
+          <a class="btn btn-zap" id="zapContato" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <div id="mapa" class="mapa"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <img class="logo-rodape" src="assets/logo.png" alt="Influence">
+    <p>Catálogo para reserva e retirada local.</p>
+    <p id="instagramLinha" hidden>Siga a loja no Instagram: <a id="instagramLink" href="#" target="_blank" rel="noopener"></a></p>
+  </footer>
+
+  <!-- Carrinho + resumo antes do envio -->
+  <dialog id="carrinho" aria-labelledby="carrinhoTitulo">
+    <form method="dialog" class="resumo-box" id="carrinhoForm">
+      <h3 id="carrinhoTitulo">Seu carrinho</h3>
+      <p class="carrinho-vazio" id="carrinhoVazio">Seu carrinho está vazio. Adicione peças do catálogo.</p>
+      <ul class="itens" id="itens"></ul>
+      <div class="total" id="totalLinha" hidden><span>Total</span><strong id="total"></strong></div>
+      <p class="modalidade" id="modalidade" hidden>Modalidade: retirada na loja</p>
+      <label class="obs" id="obsLabel" hidden>Observação (opcional)
+        <textarea id="rObs" rows="2" placeholder="Ex.: devo retirar amanhã por volta das 16h"></textarea>
+      </label>
+      <div id="rCombina" class="combina" hidden>
+        <h4>Complete o visual</h4>
+        <div id="rCombinaLista" class="combina-lista"></div>
+      </div>
+      <div class="resumo-acoes">
+        <button class="btn-link" value="cancelar" type="submit">Continuar vendo o catálogo</button>
+        <button class="btn btn-zap" id="rEnviar" type="button">Enviar pedido pelo WhatsApp</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
